@@ -25,6 +25,7 @@ button{font:700 1rem "Bricolage Grotesque",system-ui,sans-serif;background:var(-
 body.twist button{background:var(--twist-ink);color:var(--twist)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .note{color:var(--mute);font-size:.85rem;margin-top:10px}
+.hi{color:var(--gold);font-weight:700;letter-spacing:.04em;margin:0 0 10px}
 #stage{margin-top:36px}
 .row{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);animation:in .6s forwards}
 .row b{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;min-width:3.2ch;color:var(--gold);letter-spacing:-.02em}
@@ -39,6 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 </head>
 <body>
 <main>
+<p class="hi">Sannu. Barka da zuwa.</p>
 <h1>What is ₦<span id="t">10,000</span>, really?</h1>
 <div class="field"><span>₦</span><input id="amt" inputmode="numeric" value="10000" aria-label="Amount in naira"></div>
 <button id="go">Show me</button>
@@ -85,8 +87,21 @@ if(id!==run)return;
 add("soft","We didn’t count the naira. We counted who was eating.");
 await wait(2400);
 if(id!==run)return;
-add("end","<div class=\"beat\" style=\"opacity:1;animation:none;margin-top:0\">It was never about how much we had.</div><p>It was about who we shared it with.</p><p class=\"tag\">#Monica50MChallenge</p><button id=\"again\">Try another amount</button>");
+add("end","<div class=\"beat\" style=\"opacity:1;animation:none;margin-top:0\">It was never about how much we had.</div><p>It was about who we shared it with.</p><p class=\"tag\">#Monica50MChallenge</p><button id=\"save\" style=\"margin-right:10px\">Save my card</button><button id=\"again\">Try another amount</button>");
 document.getElementById("again").addEventListener("click",function(){document.body.classList.remove("twist");stage.innerHTML="";window.scrollTo({top:0,behavior:calm?"auto":"smooth"});amt.focus()});
+document.getElementById("save").addEventListener("click",function(){
+var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
+x.fillStyle="#ffb627";x.fillRect(0,0,1080,1350);x.fillStyle="#1b1f4b";x.textAlign="left";
+x.font="800 64px system-ui,sans-serif";x.fillText("What is ₦"+a.toLocaleString("en-NG")+",",80,200);x.fillText("really?",80,280);
+x.font="700 44px system-ui,sans-serif";
+var L=[q(a/1000)+" plates of kenkere",q(a/50)+" pieces of acara and puff-puff",q(a/300)+" pieces of masa","The day ₦1,500 was lunch for two."];
+for(var i=0;i<L.length;i++)x.fillText(L[i],80,460+i*90);
+x.font="800 56px system-ui,sans-serif";x.fillText("It was never about",80,930);x.fillText("how much we had.",80,1000);
+x.font="700 40px system-ui,sans-serif";x.fillText("#Monica50MChallenge",80,1250);
+c.toBlob(function(b){var f=new File([b],"my-naira-card.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+else{var u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="my-naira-card.png";document.body.appendChild(l);l.click();l.remove()}});
+});
 });
 })();
 </script>
