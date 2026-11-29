@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 <h1>What is ₦<span id="t">10,000</span>, really?</h1>
 <div class="field"><span>₦</span><input id="amt" inputmode="numeric" value="10000" aria-label="Amount in naira"></div>
 <button id="go">Show me</button>
-<p class="note">Rough local estimates. Prices change from town to town.</p>
+<p class="note">Prices from my own days in Sokoto. They change from town to town.</p>
 <div id="stage" aria-live="polite"></div>
 </main>
 <script>
@@ -60,10 +60,10 @@ var a=n(amt.value);if(a<100){amt.focus();return}
 var id=++run;stage.innerHTML="";document.body.classList.remove("twist");
 t.textContent=a.toLocaleString("en-NG");
 var rows=[
-[q(a/2000),"plates of jollof, with plantain if you’re careful."],
-[q(a/1500),"okada rides across town, dodging the potholes."],
-[q(a/1200),"hours of generator fuel, if NEPA decides to disappoint."],
-[Math.max(1,Math.ceil(a/2500)).toLocaleString("en-NG"),"times you’ll say “I’ll send it tomorrow.”"]
+[q(a/1000),"plates of kenkere: rice and beans, groundnut oil, ground pepper."],
+[q(a/50),"pieces of acara and puff-puff. Add a cup of kokko and it’s breakfast."],
+[q(a/300),"pieces of masa, still warm."],
+[q(a/2000),"restaurant meals at ₦2,000, shared by two friends."]
 ];
 for(var i=0;i<rows.length;i++){
 if(id!==run)return;
@@ -76,16 +76,16 @@ await wait(2200);
 if(id!==run)return;
 document.body.classList.add("twist");
 await wait(1200);
-add("soft","<b>"+q(a/1000)+"</b> small kindnesses at ₦1,000 each: a stranger’s fare, a neighbour’s data, someone’s quiet relief.");
+add("soft","The day ₦1,500 was lunch for two.");
 await wait(2000);
 if(id!==run)return;
-add("soft","One person hearing, “Don’t worry. It’s handled.”");
+add("soft","Two friends. One plan. Both fed.");
 await wait(2000);
 if(id!==run)return;
-add("soft","And the one thing no amount buys outright: the feeling of having enough.");
+add("soft","We didn’t count the naira. We counted who was eating.");
 await wait(2400);
 if(id!==run)return;
-add("end","<div class=\"beat\" style=\"opacity:1;animation:none;margin-top:0\">Same naira. Different weight.</div><p>Money only moves. You decide what it carries.</p><p class=\"tag\">#Monica50MChallenge</p><button id=\"again\">Try another amount</button>");
+add("end","<div class=\"beat\" style=\"opacity:1;animation:none;margin-top:0\">It was never about how much we had.</div><p>It was about who we shared it with.</p><p class=\"tag\">#Monica50MChallenge</p><button id=\"again\">Try another amount</button>");
 document.getElementById("again").addEventListener("click",function(){document.body.classList.remove("twist");stage.innerHTML="";window.scrollTo({top:0,behavior:calm?"auto":"smooth"});amt.focus()});
 });
 })();
